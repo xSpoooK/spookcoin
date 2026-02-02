@@ -13,4 +13,7 @@ fn main() {
 
     let serialize = block.serialize();
     println!("Block serialied: {}", serialize);
+
+    let hash = block.compute_hash();
+    println!("Block hash: {}", hash);
 }

@@ -1,5 +1,6 @@
 use super::transaction::Transaction;
 use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
 
 #[derive(Serialize, Deserialize)]
 pub struct Block {
@@ -26,5 +27,11 @@ impl Block {
 
     pub fn serialize(&self) -> String {
         serde_json::to_string(self).unwrap()
+    }
+
+    pub fn compute_hash(&self) -> String {
+        let mut hasher = Sha256::new();
+        hasher.update(self.serialize());
+        format!("{:x}", hasher.finalize())
     }
 }

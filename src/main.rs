@@ -1,19 +1,18 @@
 mod models;
+mod utils;
 
-use crate::models::{Block, Transaction};
+use crate::models::Blockchain;
 
 fn main() {
-    let tx1 = Transaction {
-        from: "Satoshi".to_string(),
-        to: "SpooK".to_string(),
-        amount: 10.0,
-    };
+    let mut blockchain: Blockchain = Blockchain::new(1);
 
-    let block: Block = Block::new(0, 123456789, vec![tx1], String::from("0000"));
+    blockchain.create_new_block();
 
-    let serialize = block.serialize();
-    println!("Block serialied: {}", serialize);
+    let blockchain_serialized = blockchain.serialize();
+    println!("{}", blockchain_serialized);
 
-    let hash = block.compute_hash();
-    println!("Block hash: {}", hash);
+    blockchain.create_new_block();
+
+    let blockchain_serialized = blockchain.serialize();
+    println!("{}", blockchain_serialized);
 }

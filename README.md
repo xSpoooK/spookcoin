@@ -1,0 +1,2 @@
+# spookcoin
+Mini Blockchain PoC

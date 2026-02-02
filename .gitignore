@@ -1,0 +1,17 @@
+# Fichiers générés par Cargo
+/target/
+
+# Fichiers de logs
+*.log
+
+# Backups d’éditeurs
+*~
+*.swp
+*.swo
+
+# IntelliJ / CLion
+.idea/
+
+# Fichiers temporaires
+.DS_Store
+Thumbs.db

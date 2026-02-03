@@ -4,7 +4,7 @@ mod utils;
 use crate::models::Blockchain;
 
 fn main() {
-    let mut blockchain: Blockchain = Blockchain::new(1);
+    let mut blockchain: Blockchain = Blockchain::new(3);
 
     blockchain.create_new_block();
 

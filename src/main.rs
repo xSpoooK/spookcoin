@@ -15,4 +15,10 @@ fn main() {
 
     let blockchain_serialized = blockchain.serialize();
     println!("{}", blockchain_serialized);
+
+    let is_chain_valid = blockchain.is_chain_valid();
+    println!(
+        "Chain is {}",
+        if is_chain_valid { "valid" } else { "invalid" }
+    );
 }

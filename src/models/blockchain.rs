@@ -1,5 +1,5 @@
 use super::block::Block;
-use crate::utils::get_timestamp;
+use crate::{models::transaction::Transaction, utils::get_timestamp};
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize)]
@@ -24,14 +24,23 @@ impl Blockchain {
 
     pub fn create_new_block(&mut self) {
         let last_block = self.chain.last().unwrap();
+        let last_index = last_block.index;
+        let last_hash = last_block.compute_hash();
 
-        let new_block = Block::new(
-            last_block.index + 1,
-            get_timestamp(),
-            vec![],
-            last_block.compute_hash(),
-        );
+        let new_block = Block::new(last_index + 1, get_timestamp(), vec![], last_hash);
 
         self.chain.push(new_block);
+    }
+
+    pub fn is_chain_valid(&self) -> bool {
+        let mut previous_hash = String::from("0");
+
+        for block in &self.chain {
+            if previous_hash != block.previous_hash {
+                return false;
+            }
+            previous_hash = block.compute_hash();
+        }
+        return true;
     }
 }
